@@ -8,14 +8,26 @@ Fluid aims to provide a simple way to develop and deploy this type of applicatio
 
 Fluid aims to be container and kubernetes-native.
 
-TODO Image
+![](https://github.com/cescoffier/fluid/raw/master/doc/pictures/fluid-overview.png)
 
 # Concepts
+
+The main entity in Fluid is the microservice you are building. If we zoom on one, you will get such kind of structure:
+
+![](https://github.com/cescoffier/fluid/raw/master/doc/pictures/fluid-details.png)
+
+We see a couple of entities:
 
 * Sources
 * Sinks
 * Stream
 * Transformation
+
+_Sources_ represents how the items are retrieved. It can be a Kafka topic, a MQTT event stream, a queue from an AMQP broker... Notice that source is an abstraction - your code don't need to know from where the items are coming from.
+
+_Sinks_ represents where the result of the transformation is forwarded. While it can be a message broker or middleware, it can also be actions such as HTTP invocations, database insertions, composing and sending emails...
+
+In your code, you describe your stream transformation. So, how your route(s) to transform the items coming from a set of sources to your sinks. You can compose, aggregate, merge, filter the streams as well as transforming the data itself. 
 
 # Underlying technologies and architecture
 
