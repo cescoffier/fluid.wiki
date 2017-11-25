@@ -1,4 +1,4 @@
-Fluid configuration is based on a [YAML file](https://en.wikipedia.org/wiki/YAML)
+Fluid configuration is based on a [YAML file](https://en.wikipedia.org/wiki/YAML).
 
 ## Configuration example
 
