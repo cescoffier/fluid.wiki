@@ -6,9 +6,17 @@ Fluid provides a message-transport abstraction to it can handle various message 
 
 Fluid aims to provide a simple way to develop and deploy this type of application. You code to focuses on the transformation logic. A configuration file describes the binding between the message topic/channel/address/brokers and your _source_ and _sinks_.
 
-Fluid aims to be container and kubernetes-native.
-
 ![](https://github.com/cescoffier/fluid/raw/master/doc/pictures/fluid-overview.png)
+
+# Objectives
+
+The goal of Fluid is to provide an easy way to implement event-driven microservices and other data transformation applications. You just focus on the transformation / processing code, the _how_ are the messages retrieves and forwarded is managed by Fluid. 
+
+Fluid aims to:
+
+* provide a simple way to develop data transformation code in Java using reactive programming as main development model
+* be transport / message technology agnostic
+* allow the deployment of data transoformation application in containers and on top of kubernetes.
 
 # Concepts
 
@@ -16,7 +24,7 @@ The main entity in Fluid is the microservice you are building. If we zoom on one
 
 ![](https://github.com/cescoffier/fluid/raw/master/doc/pictures/fluid-details.png)
 
-We see a couple of entities:
+On the picture above, we see a couple of _concepts_:
 
 * Sources
 * Sinks
@@ -29,7 +37,19 @@ _Sinks_ represents where the result of the transformation is forwarded. While it
 
 In your code, you describe your stream transformation. So, how your route(s) to transform the items coming from a set of sources to your sinks. You can compose, aggregate, merge, filter the streams as well as transforming the data itself. 
 
+# Use Cases
+
+Fluid let you implement almost any data transformation application such as:
+
+* event-driven microservices
+* IOT gateways
+* Analytics pipeline
+* Set of transformations feeding a machine learning system
+
+And so on...
+
 # Underlying technologies and architecture
 
-1. Vert.x
-2. Fluid API is based on Reactive eXtension for Java 2.x. 
+1. Eclipse Vert.x - because of its asynchronous execution model reducing the number of thread required to handle lots of events.
+2. Reactive eXtension for Java 2.x - because of its development model natural to manipulate data streams
+
